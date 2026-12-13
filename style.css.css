@@ -35,7 +35,7 @@ h3 { margin-bottom: 14px; font-size: 17px; }
 .stat:nth-child(4) { animation-delay: .3s; }
 .stat:hover { transform: translateY(-6px); box-shadow: 0 14px 30px #0008; }
 .stat h2 { font-size: 28px; margin-top: 8px; }
-.purple { background: linear-gradient(135deg, #cfff99, #25e7d8); }
+.purple { background: linear-gradient(135deg, #1af7c4, #871dd3); }
 .blue { background: linear-gradient(135deg, #fdd034, #d52d8b); }
 .green { background: linear-gradient(135deg, #f670c1, #32defd); }
 .orange { background: linear-gradient(135deg, #4646ff, #e92bff); }
