@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Inventory Automation with Sales</title>
+  <link rel="stylesheet" href="style.css.css">
+</head>
+<body>
+  <aside class="sidebar">
+    <div class="logo"> <span>StockFlow</span></div>
+    <nav>
+      <button class="nav active" data-page="dashboard"> <span>Dashboard</span></button>
+      <button class="nav" data-page="inventory"> <span>Inventory</span></button>
+      <button class="nav" data-page="sell"> <span>Sell Products</span></button>
+      <button class="nav" data-page="sales"> <span>Sales History</span></button>
+    </nav>
+    <button id="resetBtn" class="ghost">↺ <span>Reset demo data</span></button>
+  </aside>
+
+  <main>
+    <header>
+      <div>
+        <h1 id="pageTitle">Dashboard</h1>
+        <p>Inventory Automation with Sales</p>
+      </div>
+      <div class="date" id="today"></div>
+    </header>
+
+    <!-- DASHBOARD -->
+    <section id="dashboard" class="page active">
+      <div class="stats">
+        <div class="card stat purple"><span> Total Revenue</span><h2 id="sRevenue">0</h2></div>
+        <div class="card stat blue"><span> Items Sold</span><h2 id="sSold">0</h2></div>
+        <div class="card stat green"><span> Stock Value</span><h2 id="sValue">0</h2></div>
+        <div class="card stat orange"><span> Low Stock</span><h2 id="sLow">0</h2></div>
+      </div>
+
+      <div class="grid">
+        <div class="card">
+          <h3>Sales: Last 7 Days</h3>
+          <div class="bars" id="bars"></div>
+        </div>
+        <div class="card">
+          <h3>Stock by Category</h3>
+          <div class="donut-wrap">
+            <div class="donut" id="donut"><div><b id="totalUnits">0</b><small>units</small></div></div>
+            <ul id="legend"></ul>
+          </div>
+        </div>
+        <div class="card">
+          <div class="row">
+            <h3>Low Stock Alerts</h3>
+            <button class="btn small" id="restockAll"> Auto Restock All</button>
+          </div>
+          <ul class="list" id="alerts"></ul>
+        </div>
+        <div class="card">
+          <h3>Top Selling Products</h3>
+          <ul class="list" id="top"></ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- INVENTORY -->
+    <section id="inventory" class="page">
+      <div class="card">
+        <h3>Add New Product</h3>
+        <form id="addForm">
+          <input id="fName" placeholder="Product name" required>
+          <select id="fCat">
+            <option>Electronics</option><option>Accessories</option><option>Home</option><option>Stationery</option>
+          </select>
+          <input id="fPrice" type="number" min="1" placeholder="Price (Rs)" required>
+          <input id="fStock" type="number" min="0" placeholder="Stock" required>
+          <button class="btn">+ Add</button>
+        </form>
+      </div>
+      <div class="card">
+        <input id="searchInv" class="search" placeholder=" Search product...">
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Product</th><th>Category</th><th>Price</th><th>Stock</th><th>Status</th><th>Actions</th></tr></thead>
+            <tbody id="invBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- SELL -->
+    <section id="sell" class="page">
+      <div class="sell-layout">
+        <div>
+          <input id="searchSell" class="search" placeholder=" Search product...">
+          <div class="products" id="products"></div>
+        </div>
+        <div class="card cart">
+          <h3> Cart</h3>
+          <ul class="list" id="cart"></ul>
+          <div class="row total"><span>Total</span><b id="cartTotal">Rs 0</b></div>
+          <button class="btn full" id="checkout">Complete Sale</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- SALES HISTORY -->
+    <section id="sales" class="page">
+      <div class="card table-wrap">
+        <table>
+          <thead><tr><th>Date</th><th>Items</th><th>Total</th></tr></thead>
+          <tbody id="salesBody"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <div id="toast"></div>
+  <script src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js"></script>
+<script src="script.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
